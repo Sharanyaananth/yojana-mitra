@@ -1,0 +1,23 @@
+﻿services:
+  - type: web
+    name: yojana-mitra
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt && python -m app.ingest
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: EMBED_PROVIDER
+        value: api
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: OPENAI_MODEL
+        value: gemini-flash-latest
+      - key: EMBED_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false

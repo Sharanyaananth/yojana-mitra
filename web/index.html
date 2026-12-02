@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yojana Mitra – Government Scheme Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🌾 Yojana Mitra</div>
+    <nav><a href="#directory">Schemes</a><a href="#how">How it works</a><a href="#" id="openChatNav">Ask the bot</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Find government schemes you are eligible for</h1>
+    <p>Farmers, women, students, workers and small businesses — tell us about yourself in your own language and get matching schemes with the documents you need.</p>
+    <button class="btn" id="openChatHero">💬 Start chatting</button>
+    <p class="langs">English · हिंदी · मराठी · தமிழ் · తెలుగు · ಕನ್ನಡ · বাংলা · ગુજરાતી</p>
+  </section>
+
+  <section id="directory" class="directory">
+    <h2>Scheme directory</h2>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search e.g. pension, loan, farmer, house…" />
+      <div id="chips" class="chips"></div>
+    </div>
+    <p id="count" class="muted"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Describe yourself</b> – age, occupation, village or city, in any language.</li>
+      <li><b>Smart search (RAG)</b> – the bot searches our scheme database using multilingual AI embeddings.</li>
+      <li><b>Get an answer</b> – matching schemes, benefits, required documents and how to apply.</li>
+    </ol>
+    <p class="muted">Information is for guidance only. Always confirm on the official scheme website or <a href="https://www.myscheme.gov.in" target="_blank">myscheme.gov.in</a>.</p>
+  </section>
+
+  <footer>Built with FastAPI · ChromaDB · sentence-transformers · Ollama / OpenAI</footer>
+
+  <!-- ===== Chat widget ===== -->
+  <button id="chatFab" class="fab" aria-label="Open chat">💬</button>
+  <div id="chat" class="chat hidden">
+    <div class="chat-head">
+      <span>Yojana Mitra 🤖</span>
+      <select id="lang" title="Language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="bn">বাংলা</option>
+        <option value="gu">ગુજરાતી</option>
+      </select>
+      <button id="chatClose" aria-label="Close">✕</button>
+    </div>
+
+    <details id="profileBox" class="profile">
+      <summary>👤 Quick eligibility profile (optional)</summary>
+      <div class="pgrid">
+        <input id="p_age" type="number" min="0" max="120" placeholder="Age" />
+        <select id="p_gender"><option value="">Gender</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select>
+        <select id="p_occupation">
+          <option value="">Occupation</option><option>farmer</option><option>student</option>
+          <option>street vendor</option><option>artisan</option><option>small business owner</option>
+          <option>daily wage worker</option><option>unemployed</option><option>senior citizen</option>
+        </select>
+        <select id="p_area"><option value="">Rural / Urban</option><option value="rural">Rural</option><option value="urban">Urban</option></select>
+        <input id="p_state" placeholder="State" />
+        <select id="p_category"><option value="">Category</option><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>Minority</option></select>
+        <input id="p_income" type="number" placeholder="Family income / year (Rs)" />
+      </div>
+    </details>
+
+    <div id="messages" class="messages"></div>
+    <div id="suggest" class="suggest"></div>
+    <form id="chatForm" class="chat-input">
+      <input id="msg" autocomplete="off" placeholder="Type your question…" />
+      <button class="btn">Send</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
